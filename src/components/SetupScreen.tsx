@@ -1,8 +1,12 @@
+import { useState } from 'react';
 import { useGame } from '../context/GameContext';
 import { CATEGORIES } from '../constants';
 import { Users, UserX, Minus, Plus } from 'lucide-react';
+import { HowToPlayModal } from './HowToPlayModal';
 
 export const SetupScreen = () => {
+  const [isHelpOpen, setIsHelpOpen] = useState(false);
+
   const { 
     playersCount, setPlayersCount, 
     impostersCount, setImpostersCount, 
@@ -61,8 +65,41 @@ export const SetupScreen = () => {
   );
 
   return (
-    <div className="flex flex-col items-center justify-between min-h-screen p-6 w-full animate-bounce-in" style={{ paddingTop: '4.5rem', paddingBottom: '2.5rem' }}>
+    <>
+    <HowToPlayModal isOpen={isHelpOpen} onClose={() => setIsHelpOpen(false)} />
+    <div className="flex flex-col items-center justify-between min-h-screen p-6 w-full animate-bounce-in" style={{ paddingTop: '4.5rem', paddingBottom: '2.5rem', position: 'relative' }}>
       
+      {/* Help button — top-right corner */}
+      <button
+        onClick={() => setIsHelpOpen(true)}
+        aria-label="How to play"
+        style={{
+          position: 'absolute',
+          top: '1.25rem',
+          right: '1.25rem',
+          width: '2.25rem',
+          height: '2.25rem',
+          borderRadius: '50%',
+          background: 'rgba(255,255,255,0.08)',
+          border: '1.5px solid rgba(255,255,255,0.15)',
+          cursor: 'pointer',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          fontSize: '1rem',
+          fontWeight: 800,
+          color: 'rgba(255,255,255,0.55)',
+          transition: 'background 0.2s, color 0.2s, transform 0.15s',
+          lineHeight: 1,
+          zIndex: 10,
+        }}
+        onPointerDown={e => (e.currentTarget.style.transform = 'scale(0.88)')}
+        onPointerUp={e => (e.currentTarget.style.transform = 'scale(1)')}
+        onPointerLeave={e => (e.currentTarget.style.transform = 'scale(1)')}
+      >
+        ?
+      </button>
+
       <div className="text-center space-y-1">
         <h1 className="h1 text-primary mb-0 leading-none">SUS</h1>
         <p className="text-muted font-extrabold tracking-widest uppercase text-sm">Pass. Bluff. Survive.</p>
@@ -120,5 +157,6 @@ export const SetupScreen = () => {
       </button>
 
     </div>
+    </>
   );
 };
